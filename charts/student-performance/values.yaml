@@ -1,0 +1,80 @@
+replicaCount: 1
+
+deployment:
+  name: student-performance-deployment
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+
+app:
+  name: student-performance
+  containerName: student-performance-container
+  containerPort: 8501
+
+image:
+  repository: 050254549472.dkr.ecr.us-east-1.amazonaws.com/student-performance-app
+  tag: "c34004df080a06e96fd2e8622cbbc3c54ed9eb15"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: ecr-registry-secret
+
+podAnnotations:
+  kubectl.kubernetes.io/restartedAt: "2026-12-26T15:28:25Z"
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 25%
+    maxUnavailable: 25%
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+    ephemeral-storage: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
+    ephemeral-storage: "1Gi"
+
+startupProbe:
+  httpGet:
+    path: /_stcore/health
+    port: 8501
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 30
+
+readinessProbe:
+  httpGet:
+    path: /_stcore/health
+    port: 8501
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+livenessProbe:
+  httpGet:
+    path: /_stcore/health
+    port: 8501
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+service:
+  name: student-performance-service
+  type: NodePort
+  port: 8501
+  targetPort: 8501
+  nodePort: 30080
+
+ingress:
+  enabled: true
+  name: student-performance-ingress
+  className: traefik
+  host: student.local
+  path: /
+  pathType: Prefix
+  tls:
+    enabled: true
+    secretName: student-tls-secret

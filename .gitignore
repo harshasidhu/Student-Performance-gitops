@@ -1,0 +1,24 @@
+# Backup files
+*.backup
+*.bak
+*.old
+*~
+
+# SSH keys and credentials
+*.pem
+*.key
+.env
+.env.*
+.ssh/
+kubeconfig
+
+# Helm packages
+*.tgz
+
+# Temporary files
+*.tmp
+*.swp
+
+# Operating system files
+.DS_Store
+Thumbs.db
