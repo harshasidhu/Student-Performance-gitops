@@ -12,7 +12,7 @@ app:
 
 image:
   repository: 050254549472.dkr.ecr.us-east-1.amazonaws.com/student-performance-app
-  tag: "c34004df080a06e96fd2e8622cbbc3c54ed9eb15"
+  tag: "47d473233f2fa3ccd8866fa83f450d99d06a7e89"
   pullPolicy: IfNotPresent
 
 imagePullSecrets:
